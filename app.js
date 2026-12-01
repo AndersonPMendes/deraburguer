@@ -3,103 +3,27 @@
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 
 /* ---------- Cardápio (fonte: cardápio digital Anota AI) ---------- */
-const MENU={
- "Artesanais do Dera":[
-  ["Costela Salada","Pão, hambúrguer de costela 160g, alface, tomate, presunto, queijo e molho especial.",38,"Novo"],
-  ["Costela BIG","Pão, hambúrguer de costela 160g, rúcula, vinagrete, cebola, queijo e molho especial.",38,"Novo"],
-  ["Costela Bacon","Pão, hambúrguer de costela 160g, alface, tomate, bacon, presunto, queijo e molho especial.",42,"Novo"],
-  ["Costela Supremo","Pão, 2 hambúrgueres de costela 160g, rúcula, vinagrete, cebola, bacon, queijo e molho especial.",48,"Novo"],
-  ["Costela Cheddar","Pão, hambúrguer de costela 160g, alface, tomate, bacon, cheddar, queijo e molho especial.",45,"Novo"],
-  ["Costela Burguer","Pão, hambúrguer de costela 160g, presunto, queijo e molho especial.",35,"Novo"],
-  ["Costela Crispy","Pão, hambúrguer de costela 160g, alface, tomate, bacon, cebola crispy, queijo e molho especial.",45,"Novo"],
-  ["Chicken Salada","Pão, filé de frango empanado, alface, tomate, cebola roxa, queijo e molho especial.",40,"Novo"],
-  ["Chicken Crispy","Pão, filé de frango empanado, alface, tomate, bacon, cebola crispy, queijo e molho especial.",42,"Novo"],
-  ["Big Chicken","Pão, filé de frango empanado, rúcula, vinagrete, cebola roxa, bacon, queijo e molho especial.",42,"Novo"],
-  ["Cheese Chicken","Pão, filé de frango empanado, alface, tomate, catupiry, queijo e molho especial.",42,"Novo"]],
- "Tradicionais":[
-  ["X Burguer","Pão, hambúrguer 120g e queijo. Acompanha maionese da casa.",25],
-  ["X Salada","Pão, hambúrguer 120g, mussarela, alface e tomate. Acompanha maionese da casa.",27],
-  ["X Bacon","Pão, hambúrguer 120g, mussarela, bacon, alface e tomate. Acompanha maionese da casa.",30,"Top"],
-  ["X Egg","Pão, hambúrguer 120g, mussarela, presunto, ovo, bacon, alface e tomate. Acompanha maionese da casa.",34,"Top"],
-  ["X Tudo","Pão, 2 hambúrgueres 120g, mussarela, presunto, ovo, bacon, alface e tomate. Acompanha maionese da casa.",42,"Top"]],
- "Burguer's do Dera":[
-  ["Dera Burguer","Pão, hambúrguer 120g, queijo, presunto, ovo, bacon, purê, catupiry, alface e tomate.",46,"Da casa"],
-  ["Bacon Burguer","Pão, hambúrguer 120g, queijo, cebola e bacon.",32],
-  ["Max Burguer","Pão, hambúrguer 120g, queijo, presunto, catupiry, ovo, alface e tomate.",36],
-  ["Dera Supremo","Pão, 2 hambúrgueres 120g, queijo, presunto, ovo, bacon, purê, cebola, alface e tomate.",48],
-  ["Classic Burguer","Pão, hambúrguer 120g, queijo, presunto, purê, bacon, alface e tomate.",38],
-  ["Bacon Cheddar","Pão, hambúrguer 120g, queijo, bacon, cebola e cheddar.",35]],
- "Frango":[
-  ["Frango Salada","Pão, frango, queijo, presunto, alface e tomate.",30],
-  ["Frango Bacon","Pão, frango, queijo, bacon, catupiry, cebola, alface e tomate.",38],
-  ["Frango Egg","Pão, filé de frango, queijo, presunto, bacon, ovo, alface e tomate.",34],
-  ["Frango Purê","Pão, frango, queijo, purê, bacon, alface e tomate.",37],
-  ["Frango Supremo","Pão, frango, queijo, presunto, purê, ovo, bacon, catupiry, alface e tomate.",43],
-  ["Frango Cheddar","Pão, filé de frango, queijo, presunto, bacon, cheddar, alface e tomate.",37]],
- "Baguetes":[
-  ["Churrasquinho","Baguete, contra filé, queijo, alface e tomate.",32],
-  ["Churrasco Purê","Baguete, contra filé, queijo, presunto, purê, bacon, alface e tomate.",39],
-  ["Churrasco Especial","Baguete, contra filé, queijo, presunto, bacon, cebola, ovo, alface e tomate.",41],
-  ["Churrasco com Alho","Baguete, contra filé, alface, tomate, cebola, bacon, alho frito, presunto e queijo.",44],
-  ["Churrasco da Casa","Baguete, contra filé, rúcula, vinagrete, cebola, queijo e molho especial.",39],
-  ["Frango da Casa","Baguete, filé de frango, rúcula, vinagrete, cebola, queijo e molho especial.",36],
-  ["Frango Especial","Baguete, filé de frango, alface, tomate, cebola, bacon, presunto e queijo.",38],
-  ["Costela da Casa","Baguete, costela desfiada, rúcula, vinagrete, cebola, queijo e molho especial.",40],
-  ["Costela Especial","Baguete, costela desfiada, vinagrete, cebola, bacon, presunto e queijo.",42],
-  ["Pernil Especial","Baguete, pernil desfiado, vinagrete, cebola, bacon, presunto e queijo.",41],
-  ["Pernil da Casa","Baguete, pernil desfiado, rúcula, vinagrete, cebola, queijo e molho especial.",39],
-  ["Vegetariano Especial","Baguete, ovo, alho frito, queijo, catupiry, alface, tomate, vinagrete, cebola e molho especial.",38],
-  ["Parmegiana Especial","Baguete, filé de frango empanado, molho de tomate e queijo.",40],
-  ["Choripan Especial","Baguete, linguiça gourmet de costela, rúcula, vinagrete, cebola, queijo e molho especial.",42]],
- "Hot Dog":[
-  ["Dog Clássico","Pão, salsicha, ketchup, maionese, vinagrete, milho, purê e batata palha.",25],
-  ["Dog Frango","Salsicha, ketchup, maionese, vinagrete, milho, frango desfiado, catupiry, purê e batata palha.",30,"Top"],
-  ["Dog Bacon","Salsicha, ketchup, maionese, vinagrete, milho, bacon, catupiry, purê e batata palha.",30],
-  ["Dog Calabresa","Salsicha, ketchup, maionese, calabresa, catupiry, milho, vinagrete, purê e batata palha.",30],
-  ["Dog Frango Cheddar","Salsicha, ketchup, maionese, frango desfiado, cheddar, milho, vinagrete, purê e batata palha.",33],
-  ["Dog Bacon Cheddar","Salsicha, ketchup, maionese, bacon, cheddar, milho, vinagrete, purê e batata palha.",34],
-  ["Dog Calabresa Cheddar","Salsicha, ketchup, maionese, calabresa, cheddar, milho, vinagrete, purê e batata palha.",33],
-  ["Dog Costela Catupiry","Salsicha, ketchup, maionese, costela desfiada, catupiry, milho, vinagrete, purê e batata palha.",33]],
- "Porções":[
-  ["Fritas Individual","130g",9],["Fritas Média","250g",19],["Fritas Grande","500g",35],
-  ["Fritas Média c/ Cheddar e Bacon","",27],["Fritas Grande c/ Cheddar e Bacon","",45],
-  ["Mini Coxinhas","15 unidades",26],["Mini Croquete","15 unidades",28],["Batata Sorriso","15 unidades",26],
-  ["Mandioca Frita Média","250g",19],["Mandioca Frita Grande","500g",35],
-  ["Torresmo","250g",48],["Torresmo c/ Mandioca","500g",62],["Costelinha Suína c/ Mandioca","750g",62],
-  ["Tulipa de Frango","12 unidades",48],["Tulipa de Frango c/ Fritas","12 unidades",62],
-  ["Contra Filé Acebolado","500g",69],["Contra Filé Acebolado c/ Fritas","750g",85],
-  ["Filé de Tilápia","500g",66],["Filé de Porquinho","500g",65]],
- "Caldos":[
-  ["Caldo de Costela","Acompanha torradas e queijo ralado.",36],
-  ["Caldo de Feijão","Acompanha torradas, torresmo e queijo ralado.",36],
-  ["Caldo de Quenga","Acompanha torradas e queijo ralado.",36]],
- "Kids":[
-  ["Combo Kids X-Burguer","Pão kids, hambúrguer 56g e queijo + batata frita 150g + refrigerante 200ml.",29.9],
-  ["Combo Kids X-Salada","Pão kids, hambúrguer 56g, alface, tomate e queijo + batata frita 150g + refrigerante 200ml.",31.9],
-  ["Combo Kids Frango Salada","Pão kids, filé de frango, alface, tomate e queijo + batata frita 150g + refrigerante 200ml.",32.9]],
- "Bebidas":[
-  ["Refrigerantes e sucos (lata/350ml)","Coca-Cola, Pepsi, Guaraná, Fanta, Sprite, Schweppes, Itubaína, Del Valle e mais.",8],
-  ["H2O 500ml","Limão ou Limoneto.",8],
-  ["Água mineral 500ml","Com ou sem gás.",5],
-  ["Cervejas 350ml","Skol e Brahma R$ 7 · Original e Heineken a partir de R$ 8–10.",7],
-  ["Docinhos","Sonho de Valsa e Ouro Branco.",2.5]]
-};
+let MENU={};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+n.toFixed(2).replace('.',',');
 const tabs=$('#tabs'), list=$('#menuList');
 function render(cat){
   list.innerHTML='';
   MENU[cat].forEach((it,i)=>{
     const d=document.createElement('div');d.className='item';d.style.animationDelay=(i*45)+'ms';
-    d.innerHTML=`<div class="item-top"><h4>${it[0]}${it[3]?`<span class="tag">${it[3]}</span>`:''}</h4><span class="dots"></span><b>${brl(it[2])}</b></div>${it[1]?`<p>${it[1]}</p>`:''}`;
+    d.innerHTML=`<div class="item-top"><h4>${esc(it.nome)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:''}</h4><span class="dots"></span><b>${brl(+it.preco)}</b></div>${it.desc?`<p>${esc(it.desc)}</p>`:''}`;
     list.appendChild(d);
   });
 }
-Object.keys(MENU).forEach((c,i)=>{
-  const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=c;b.setAttribute('role','tab');
-  b.onclick=()=>{$$('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(c)};
-  tabs.appendChild(b);
-});
-render(Object.keys(MENU)[0]);
+fetch('menu.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  MENU=data;
+  Object.keys(MENU).forEach((c,i)=>{
+    const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=c;b.setAttribute('role','tab');
+    b.onclick=()=>{$$('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(c)};
+    tabs.appendChild(b);
+  });
+  render(Object.keys(MENU)[0]);
+}).catch(()=>{list.innerHTML='<p class="sub">Não foi possível carregar o cardápio agora. <a href="https://pedido.anota.ai/loja/dera-burguer?f=msa" target="_blank" rel="noopener" style="text-decoration:underline">Veja no app de pedidos</a>.</p>'});
 
 /* ---------- Loader ---------- */
 const hide=()=>$('#loader').classList.add('done');
