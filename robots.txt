@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Troque o domínio abaixo pelo endereço final do site
+Sitemap: https://deraburguer.com.br/sitemap.xml
